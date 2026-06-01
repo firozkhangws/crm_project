@@ -7,24 +7,24 @@
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Total Raised</p>
-                                                <h2>186</h2>
+                                                <p class="title">Total Billed</p>
+                                                <h2>₹18,64,000</h2>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Open</p>
-                                                <h2>3</h2>
+                                                <p class="title">Collected</p>
+                                                <h2>₹14,22,300</h2>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">In Progress</p>
-                                                <h2>2</h2>
+                                                <p class="title">Pending</p>
+                                                <h2>₹2,40,000</h2>
                                             </div>
 
                                         </div>
@@ -32,8 +32,8 @@
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Resolved</p>
-                                                <h2>9</h2>
+                                                <p class="title">Overdue</p>
+                                                <h2>₹2,01,700</h2>
                                             </div>
 
                                         </div>
@@ -44,49 +44,54 @@
                                 <div class="table_header_flex">
                                     <h2 class="main-title">Invoices & Billing</h2>
                                     <div class="filter_group">
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Status</option>
-                                                <option>Paid</option>
-                                                <option>Pending</option>
-                                                <option>Overdue</option>
-                                                <option>Cancelled</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
+                                        <form id="filterForm" method="GET" action="{{ route('admin.invoices_billing') }}" style="display:contents;">
+                                            <div class="dropdown_wrapper">
+                                                <select class="filter_dropdown">
+                                                    <option selected disabled>Status</option>
+                                                    <option value="Paid">Paid</option>
+                                                    <option value="Pending">Pending</option>
+                                                    <option value="Overdue">Overdue</option>
+                                                    <option value="Cancelled">Cancelled</option>
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
 
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Client</option>
-                                                <option>Mehta Hardware</option>
-                                                <option>Sharma Traders</option>
-                                                <option>Gupta Industries</option>
-                                                <option>Royal Supplies</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
+                                            <div class="dropdown_wrapper">
+                                                <select name="client_id" class="filter_dropdown" onchange="document.getElementById('filterForm').submit()">
+                                                    <option value="" selected disabled>Client</option>
+                                                    @foreach($clients as $client)
+                                                    <option value="{{ $client->id }}" {{ request('client_id') == $client->id ? 'selected' : '' }}>
+                                                        {{ $client->client_name }}
+                                                    </option>
+                                                    @endforeach
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
 
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Date Range</option>
-                                                <option>Today</option>
-                                                <option>This Week</option>
-                                                <option>This Month</option>
-                                                <option>Last 3 Months</option>
-                                                <option>This Year</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Amount</option>
-                                                <option>Below ₹10,000</option>
-                                                <option>₹10,000 - ₹50,000</option>
-                                                <option>₹50,000 - ₹1,00,000</option>
-                                                <option>Above ₹1,00,000</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
+                                            <div class="dropdown_wrapper">
+                                                <select name="date_range" class="filter_dropdown" onchange="document.getElementById('filterForm').submit()">
+                                                    <option value="" selected disabled>Date Range</option>
+                                                    <option value="today" {{ request('date_range') == 'today' ? 'selected' : '' }}>Today</option>
+                                                    <option value="week" {{ request('date_range') == 'week' ? 'selected' : '' }}>This Week</option>
+                                                    <option value="month" {{ request('date_range') == 'month' ? 'selected' : '' }}>This Month</option>
+                                                    <option value="3months" {{ request('date_range') == '3months' ? 'selected' : '' }}>Last 3 Months</option>
+                                                    <option value="year" {{ request('date_range') == 'year' ? 'selected' : '' }}>This Year</option>
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
+
+                                            <div class="dropdown_wrapper">
+                                                <select class="filter_dropdown">
+                                                    <option selected disabled>Amount</option>
+                                                    <option value="below10k">Below ₹10,000</option>
+                                                    <option value="10to50">₹10,000 - ₹50,000</option>
+                                                    <option value="50to100">₹50,000 - ₹1,00,000</option>
+                                                    <option value="above100">Above ₹1,00,000</option>
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
+                                        </form>
+
                                         <div class="dropdown_wrapper">
                                             <div class="raise-button">
                                                 <button onclick="openCreateInvoiceModal()"> <svg width="18" height="18"
@@ -102,6 +107,7 @@
                                                     Create New Invoice </button>
                                             </div>
                                         </div>
+                                    </div>
 
                                         <div id="createInvoiceModal" class="side-drawer">
                                             <div class="drawer-content">
@@ -119,7 +125,9 @@
                                                     </button>
                                                 </div>
 
-                                                <div class="drawer-body industries_ses">
+                                                <form id="invoiceForm" data-store-url="{{ route('invoice.store') }}" method="POST" class="drawer-body industries_ses">
+                                                    @csrf
+                                                     <input type="hidden" id="invoice_id">
                                                     <div class="section-divider section_divider_hdyt">
                                                         <span>Invoice Settings</span>
                                                     </div>
@@ -128,20 +136,25 @@
                                                         <div class="input-group">
                                                             <label>Invoice Format</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
+                                                                <select name="invoice_format">
                                                                     <option value="" selected="" disabled="">
+                                                                        Select Invoice Format
+                                                                    </option>
+                                                                    <option value="Format A">
                                                                         Format A — Standard GST Invoice
                                                                     </option>
-                                                                    <option value="technical_issue">Technical Issue
+
+                                                                    <option value="Format B">
+                                                                        Format B — Service Invoice
                                                                     </option>
-                                                                    <option value="billing_issue">Billing Issue</option>
-                                                                    <option value="account_issue">Account Issue</option>
-                                                                    <option value="course_issue">Course Issue</option>
-                                                                    <option value="mentor_issue">Mentor Issue</option>
-                                                                    <option value="general_query">General Query</option>
+
+                                                                    <option value="Format C">
+                                                                        Format C — Tax Invoice
+                                                                    </option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                              <small class="text-danger error_invoice_format"></small>
                                                         </div>
 
 
@@ -150,8 +163,9 @@
                                                                 <div class="input-group">
                                                                     <label>Invoice Date</label>
                                                                     <div class="custom-select">
-                                                                        <input type="text">
+                                                                        <input type="date" name="invoice_date" value="{{ old('invoice_date') }}">
                                                                     </div>
+                                                                       <small class="text-danger error_invoice_date"></small>
                                                                 </div>
                                                             </div>
 
@@ -159,28 +173,37 @@
                                                                 <div class="input-group">
                                                                     <label>Due Date</label>
                                                                     <div class="custom-select">
-                                                                        <input type="text">
+                                                                        <input type="date" name="due_date" value="{{ old('due_date') }}">
                                                                     </div>
+                                                                     <small class="text-danger error_due_date"></small>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="input-group">
                                                             <label>Payment Terms</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
+                                                                <select name="payment_terms">
+                                                                    <option value="">Select Payment Terms</option>
+
+                                                                    <option value="Immediate">
                                                                         Immediate
                                                                     </option>
-                                                                    <option value="technical_issue">Technical Issue
+
+                                                                    <option value="7 Days">
+                                                                        7 Days
                                                                     </option>
-                                                                    <option value="billing_issue">Billing Issue</option>
-                                                                    <option value="account_issue">Account Issue</option>
-                                                                    <option value="course_issue">Course Issue</option>
-                                                                    <option value="mentor_issue">Mentor Issue</option>
-                                                                    <option value="general_query">General Query</option>
+
+                                                                    <option value="15 Days">
+                                                                        15 Days
+                                                                    </option>
+
+                                                                    <option value="30 Days">
+                                                                        30 Days
+                                                                    </option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_payment_terms"></small>
                                                         </div>
 
 
@@ -190,128 +213,57 @@
 
 
                                                         <div class="input-group">
+
                                                             <label>Select Client</label>
+
                                                             <div class="custom-select">
-                                                                <input type="text" placeholder="Search client">
+
+                                                                <select name="client_id">
+
+                                                                    <option value="">
+                                                                        Search Client
+                                                                    </option>
+
+                                                                    @foreach($clients as $client)
+
+                                                                        <option value="{{ $client->id }}">
+
+                                                                            {{ $client->client_name }}
+
+                                                                        </option>
+
+                                                                    @endforeach
+
+                                                                </select>
+
+                                                                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
                                                             </div>
+
+                                                                <small class="text-danger error_client_id"></small>
+
                                                         </div>
 
-                                                        <div class="section-divider section_divider_hdyt ">
-                                                            <span> Invoice Items</span>
+                                                        <div class="section-divider section_divider_hdyt">
+                                                            <span>Invoice Items</span>
                                                         </div>
 
                                                         <div class="input-group input-groupsing">
+
                                                             <label>Items</label>
 
                                                             <div class="tag-box" id="tagBox">
-                                                                <div class="tag">
-                                                                    Item Description
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
 
-                                                                <div class="tag">
-                                                                    HSN Code
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
+                                                                <input type="hidden" name="items" id="itemsInput">
 
-                                                                <div class="tag">
-                                                                    Qty
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
-
-                                                                <div class="tag">
-                                                                    Unit
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
-
-                                                                <div class="tag">
-                                                                    Rate (₹)
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
-
-                                                                <div class="tag">
-                                                                    Discount %
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
-
-                                                                <div class="tag">
-                                                                    Taxable Amount
-                                                                    <span onclick="removeTag(this)"><svg width="15"
-                                                                            height="15" viewBox="0 0 12 12" fill="none"
-                                                                            xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M9 3L3 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                            <path d="M3 3L9 9" stroke="white"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round" />
-                                                                        </svg>
-                                                                    </span>
-                                                                </div>
-
-                                                                <input type="text" id="tagInput" placeholder="Add Item">
+                                                                <input type="text"
+                                                                    id="tagInput"
+                                                                    placeholder="Add Item">
 
                                                             </div>
+
+                                                            <small class="text-danger error_items"></small>
+
                                                         </div>
 
 
@@ -323,40 +275,59 @@
                                                             <label>Tax Type
                                                             </label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                        CGST + SGST
-                                                                    </option>
-                                                                    <option value="technical_issue">CGST + SGST
-                                                                    </option>
-                                                                    <option value="billing_issue">Billing Issue</option>
-                                                                    <option value="account_issue">Account Issue</option>
-                                                                    <option value="course_issue">Course Issue</option>
-                                                                    <option value="mentor_issue">Mentor Issue</option>
-                                                                    <option value="general_query">General Query</option>
+                                                                <select name="tax_type">
+                                                                        <option value="">Select Tax Type</option>
+
+                                                                        <option value="CGST + SGST">
+                                                                            CGST + SGST
+                                                                        </option>
+
+                                                                        <option value="IGST">
+                                                                            IGST
+                                                                        </option>
+
+                                                                        <option value="No Tax">
+                                                                            No Tax
+                                                                        </option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_tax_type"></small>
                                                         </div>
 
 
                                                         <div class="input-group">
                                                             <label>Tax Rate</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                        Tax Type
+                                                                <select name="tax_rate">
+
+                                                                    <option value="">Select Tax Rate</option>
+
+                                                                    <option value="0%">
+                                                                        0%
                                                                     </option>
-                                                                    <option value="technical_issue">18% (default)
+
+                                                                    <option value="5%">
+                                                                        5%
                                                                     </option>
-                                                                    <option value="billing_issue">Billing Issue</option>
-                                                                    <option value="account_issue">Account Issue</option>
-                                                                    <option value="course_issue">Course Issue</option>
-                                                                    <option value="mentor_issue">Mentor Issue</option>
-                                                                    <option value="general_query">General Query</option>
+
+                                                                    <option value="12%">
+                                                                        12%
+                                                                    </option>
+
+                                                                    <option value="18%">
+                                                                        18%
+                                                                    </option>
+
+                                                                    <option value="28%">
+                                                                        28%
+                                                                    </option>
+
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_tax_rate"></small>
+
                                                         </div>
 
 
@@ -365,29 +336,35 @@
                                                         <div class="input-group">
                                                             <label>Apply Tax On</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                        All Items (default)
+                                                                <select name="apply_tax_on">
+
+                                                                    <option value="">Select Option</option>
+
+                                                                    <option value="All Items">
+                                                                        All Items
                                                                     </option>
-                                                                    <option value="technical_issue">18% (default)
+
+                                                                    <option value="Selected Items">
+                                                                        Selected Items
                                                                     </option>
-                                                                    <option value="billing_issue">Billing Issue</option>
-                                                                    <option value="account_issue">Account Issue</option>
-                                                                    <option value="course_issue">Course Issue</option>
-                                                                    <option value="mentor_issue">Mentor Issue</option>
-                                                                    <option value="general_query">General Query</option>
+
+                                                                    <option value="Taxable Items Only">
+                                                                        Taxable Items Only
+                                                                    </option>
+
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_apply_tax_on"></small>
                                                         </div>
 
                                                         <div class="btn_containers_Cancel industries_ses">
                                                             <button class="btn cancel-btn">Preview Format</button>
-                                                            <button class="btn save-btn" onclick="openModal()">Save & Publish</button>
+                                                            <button type="submit" class="btn save-btn">Save & Publish</button>
                                                         </div>
                                                     </div>
 
-                                                </div>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
@@ -410,12 +387,13 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body">
+                                                @forelse($invoices as $invoice)
                                                 <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
+                                                    <td> INV-{{ $invoice->id }}</td>
+                                                    <td>{{ $invoice->client->client_name ?? 'N/A' }}</td>
                                                     <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
+                                                    <td>{{ \Carbon\Carbon::parse($invoice->invoice_date)->format('d M Y') }}</td>
+                                                    <td>{{ \Carbon\Carbon::parse($invoice->due_date)->format('d M Y') }}</td>
                                                     <td>Bank Transfer</td>
                                                     <td><span class="status-badge status-new">Overdue</span></td>
                                                     <td class="action-cell">
@@ -423,200 +401,33 @@
                                                             <button class="dropbtn"
                                                                 onclick="toggleDropdown(this)">...</button>
                                                             <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
+                                                                <a href="#"
+                                                                    onclick='editInvoice(@json($invoice->load("client")))'>
+
+                                                                        Edit
+
+                                                                </a>
+                                                                <a href="#"
+                                                                onclick='openViewModal(@json($invoice->load("client")))'>
+                                                                    View
+                                                                </a>
+                                                                <a href="#" class="delete-btn" onclick="deleteInvoice({{ $invoice->id }})">Delete</a>
                                                             </div>
                                                         </div>
                                                     </td>
+                                                </tr>
+                                                @empty
+                                                <tr>
+
+                                                    <td colspan="8" style="text-align:center">
+
+                                                        No Invoice Found
+
+                                                    </td>
+
                                                 </tr>
 
-
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-new">Overdue</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-new">Overdue</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-new">Overdue</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge medium_active">Pending</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge medium_active">Pending</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-cold">Paid</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-cold">Paid</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-cold">Paid</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>INV-2025-0318</td>
-                                                    <td>Mehta Hardware</td>
-                                                    <td>₹84,500</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>31 Mar 2025</td>
-                                                    <td>Bank Transfer</td>
-                                                    <td><span class="status-badge status-cold">Paid</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
+                                            @endforelse
                                             </tbody>
                                         </table>
                                     </div>
@@ -632,7 +443,7 @@
                                         <div class="overflow-hiddenderft">
                                             <div class="drawer-header industries industries_specesde">
                                                 <div>
-                                                    <h3>Mehta Hardware CLI-001</h3>
+                                                    <h3 id="view_client_name">Client Name</h3>
                                                     <p>Mehta Hardware · ₹84,500 · Pending</p>
                                                 </div>
                                                 <button class="dropbtn">...</button>
@@ -652,17 +463,17 @@
                                                             <tbody id="table-body">
                                                                 <tr>
                                                                     <td>Due Date</td>
-                                                                    <td>05 April 2025</td>
+                                                                    <td id="view_due_date">05 April 2025</td>
 
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Payment Terms</td>
-                                                                    <td>Net 30 Days</td>
+                                                                    <td id="view_payment_terms">Net 30 Days</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td>Invoice Format</td>
-                                                                    <td>Format B — GST Invoice with PO Number</td>
+                                                                    <td id="view_invoice_format">Format B — GST Invoice with PO Number</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>PO Number</td>
@@ -700,7 +511,7 @@
                                                                         Client Name
 
                                                                     </td>
-                                                                    <td>
+                                                                    <td id="view_client_names">
                                                                         Mehta Hardware
                                                                     </td>
                                                                 </tr>
@@ -714,20 +525,20 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Address</td>
-                                                                    <td>Shop 14, Focal Point Industrial Area,<br>
+                                                                    <td id="view_client_address">Shop 14, Focal Point Industrial Area,<br>
                                                                         Ludhiana, Punjab — 141010</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>GST Number</td>
-                                                                    <td>03AABCM1234F1ZK</td>
+                                                                    <td id="view_client_gst_number">03AABCM1234F1ZK</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Phone</td>
-                                                                    <td>+91 98140 22341</td>
+                                                                    <td id="view_client_primary_phone">+91 98140 22341</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Email</td>
-                                                                    <td>rajiv@mehtahardware.in</td>
+                                                                    <td id="view_client_email">rajiv@mehtahardware.in</td>
                                                                 </tr>
 
                                                             </tbody>
@@ -902,6 +713,7 @@
 @endsection
 
 @push('scripts')
+
     <script src="{{ asset('asset/js/admin-common.js') }}"></script>
     <script src="{{ asset('asset/js/invoices-billing.js') }}"></script>
 @endpush

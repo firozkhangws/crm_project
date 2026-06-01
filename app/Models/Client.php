@@ -36,4 +36,9 @@ class Client extends Model
         'reminder_schedule',
         'status',
     ];
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }

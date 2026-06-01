@@ -7,44 +7,33 @@
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Total Items
-
-                                                </p>
-                                                <h2>284</h2>
+                                                <p class="title">Total Items</p>
+                                                <h2>{{ $total_items }}</h2>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">In Stock
-
-                                                </p>
-                                                <h2>269</h2>
+                                                <p class="title">In Stock</p>
+                                                <h2>{{ $in_stock }}</h2>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Low Stock
-
-                                                </p>
-                                                <h2>12
-                                                </h2>
+                                                <p class="title">Low Stock</p>
+                                                <h2>{{ $low_stock }}</h2>
                                             </div>
-
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-6 col-12">
                                         <div class="card-box_clients card-box_clients_blnk mb-3">
                                             <div>
-                                                <p class="title">Out of Stock
-
-                                                </p>
-                                                <h2>3</h2>
+                                                <p class="title">Out of Stock</p>
+                                                <h2>{{ $out_of_stock }}</h2>
                                             </div>
-
                                         </div>
                                     </div>
                                 </div>
@@ -53,51 +42,62 @@
                                 <div class="table_header_flex">
                                     <h2 class="main-title">Inventory Management</h2>
                                     <div class="filter_group">
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Category</option>
-                                                <option>Active</option>
-                                                <option>Inactive</option>
-                                                <option>Pending</option>
-                                                <option>Suspended</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Stock Status</option>
-                                                <option>Active</option>
-                                                <option>Inactive</option>
-                                                <option>Pending</option>
-                                                <option>Suspended</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
+                                        <form id="filterForm" method="GET" action="{{ route('admin.inventory_management') }}" style="display:contents;">
+                                            
+                                            <!-- Search Input -->
+                                            <div class="dropdown_wrapper" style="position: relative; display: flex; align-items: center;">
+                                                <input type="text" name="search" class="filter_dropdown" placeholder="Search item, SKU, brand..." value="{{ request('search') }}" style="border: 1px solid #e2e8f0; border-radius: 6px; padding: 0 10px 0 30px; height: 38px; width: 200px;">
+                                                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 10px; color: #a0aec0; font-size: 13px;"></i>
+                                            </div>
 
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Supplier</option>
-                                                <option>Active</option>
-                                                <option>Inactive</option>
-                                                <option>Pending</option>
-                                                <option>Suspended</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
-                                        <div class="dropdown_wrapper">
-                                            <select class="filter_dropdown">
-                                                <option selected disabled>Date Added</option>
-                                                <option>Bangalore</option>
-                                                <option>Delhi</option>
-                                                <option>Mumbai</option>
-                                                <option>Chennai</option>
-                                                <option>Kolkata</option>
-                                            </select>
-                                            <i class="fa-solid fa-chevron-down custom-arrow"></i>
-                                        </div>
+                                            <!-- Category Filter -->
+                                            <div class="dropdown_wrapper">
+                                                <select name="category" class="filter_dropdown" onchange="document.getElementById('filterForm').submit()">
+                                                    <option value="" selected disabled>Category</option>
+                                                    <option value="">All Categories</option>
+                                                    @foreach($categories as $cat)
+                                                        <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
+
+                                            <!-- Stock Status Filter -->
+                                            <div class="dropdown_wrapper">
+                                                <select name="status" class="filter_dropdown" onchange="document.getElementById('filterForm').submit()">
+                                                    <option value="" selected disabled>Stock Status</option>
+                                                    <option value="">All Statuses</option>
+                                                    <option value="in_stock" {{ request('status') == 'in_stock' ? 'selected' : '' }}>In Stock</option>
+                                                    <option value="low_stock" {{ request('status') == 'low_stock' ? 'selected' : '' }}>Low Stock</option>
+                                                    <option value="out_of_stock" {{ request('status') == 'out_of_stock' ? 'selected' : '' }}>Out of Stock</option>
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
+
+                                            <!-- Supplier Filter -->
+                                            <div class="dropdown_wrapper">
+                                                <select name="supplier_name" class="filter_dropdown" onchange="document.getElementById('filterForm').submit()">
+                                                    <option value="" selected disabled>Supplier</option>
+                                                    <option value="">All Suppliers</option>
+                                                    @foreach($suppliers as $sup)
+                                                        <option value="{{ $sup }}" {{ request('supplier_name') == $sup ? 'selected' : '' }}>{{ $sup }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <i class="fa-solid fa-chevron-down custom-arrow"></i>
+                                            </div>
+                                            
+                                            <!-- Reset Button -->
+                                            @if(request()->anyFilled(['search', 'category', 'status', 'supplier_name']))
+                                                <div class="dropdown_wrapper">
+                                                    <a href="{{ route('admin.inventory_management') }}" class="btn text-danger" style="display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid #fed7d7; border-radius: 6px; padding: 0 12px; background-color: #fff5f5; text-decoration: none; font-size: 13px; font-weight: 500;">Reset</a>
+                                                </div>
+                                            @endif
+                                        </form>
+
+                                        <!-- Add Button -->
                                         <div class="dropdown_wrapper">
                                             <div class="raise-button">
-                                                <button onclick="openCreateInvoiceModal()"> <svg width="18" height="18"
+                                                <button onclick="openInventoryModal()"> <svg width="18" height="18"
                                                         viewBox="0 0 14 14" fill="none"
                                                         xmlns="http://www.w3.org/2000/svg">
                                                         <path d="M7 2.91667V11.0833" stroke="white"
@@ -129,242 +129,39 @@
                                                     <th>Unit</th>
                                                     <th>Threshold</th>
                                                     <th>Last Restocked</th>
-                                                    <th>Sync Status</th>
+                                                    <th>Stock Status</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body">
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge status-new">Out of Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
+                                                @forelse($inventories as $item)
+                                                    <tr>
+                                                        <td>{{ $item->sku }}</td>
+                                                        <td>{{ $item->item_name }}</td>
+                                                        <td>{{ $item->category ?? 'N/A' }}</td>
+                                                        <td>{{ $item->supplier_name ?? 'N/A' }}</td>
+                                                        <td>{{ $item->quantity }}</td>
+                                                        <td>{{ $item->unit ?? 'Pcs' }}</td>
+                                                        <td>{{ $item->threshold }}</td>
+                                                        <td>{{ $item->last_restocked ? \Carbon\Carbon::parse($item->last_restocked)->format('d M Y') : 'N/A' }}</td>
+                                                        <td><span class="status-badge {{ $item->stock_badge_class }}">{{ $item->stock_status }}</span></td>
+                                                        <td class="action-cell">
+                                                            <div class="dropdown">
+                                                                <button class="dropbtn"
+                                                                    onclick="toggleDropdown(this)">...</button>
+                                                                <div class="dropdown-content">
+                                                                    <a href="#" onclick="editInventory({{ $item->id }})">Edit</a>
+                                                                    <a href="#" onclick="viewInventory({{ $item->id }})">View</a>
+                                                                    <a href="#" class="delete-btn" onclick="deleteInventory({{ $item->id }})">Delete</a>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge status-new">Out of Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge status-new">Out of Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge status-new">Out of Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge medium_active">Low Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge medium_active">Low Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge  status-cold">In Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge  status-cold">In Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge  status-cold">In Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>1001</td>
-                                                    <td>Industrial Bearing 6205</td>
-                                                    <td>Bearings</td>
-                                                    <td>Rajesh Bearings Co.</td>
-                                                    <td>420</td>
-                                                    <td>Pcs</td>
-                                                    <td>100</td>
-                                                    <td>28 Mar 2025</td>
-                                                    <td><span class="status-badge  status-cold">In Stock</span></td>
-                                                    <td class="action-cell">
-                                                        <div class="dropdown">
-                                                            <button class="dropbtn"
-                                                                onclick="toggleDropdown(this)">...</button>
-                                                            <div class="dropdown-content">
-                                                                <a href="#">Edit</a>
-                                                                <a href="#" onclick="openModal()">View</a>
-                                                                <a href="#" class="delete-btn">Delete</a>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="10" style="text-align: center;">No Inventory Items Found</td>
+                                                    </tr>
+                                                @endforelse
                                             </tbody>
                                         </table>
                                     </div>
@@ -378,13 +175,14 @@
                                 </div>
 
 
-                                <div id="createInvoiceModal" class="side-drawer">
+                                <!-- ADD / EDIT INVENTORY MODAL -->
+                                <div id="inventoryModal" class="side-drawer">
                                     <div class="drawer-content">
                                         <div class="drawer-header industries industries_specesde">
                                             <div>
-                                                <h3>Add New Item</h3>
+                                                <h3 id="modal_title">Add New Item</h3>
                                             </div>
-                                            <button class="close_button" onclick="closeCreateInvoiceModal()">
+                                            <button class="close_button" onclick="closeInventoryModal()">
                                                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <path
@@ -394,7 +192,10 @@
                                             </button>
                                         </div>
 
-                                        <div class="drawer-body industries_ses">
+                                        <form id="inventoryForm" method="POST" action="{{ route('inventory.store') }}" class="drawer-body industries_ses">
+                                            @csrf
+                                            <input type="hidden" id="inventory_id" name="id">
+
                                             <div class="section-divider section_divider_hdyt">
                                                 <span>Item Information</span>
                                             </div>
@@ -403,35 +204,28 @@
                                                 <div class="input-group">
                                                     <label>Item Name</label>
                                                     <div class="custom-select">
-                                                        <input type="text" value="e.g. Industrial Bearing 6205">
+                                                        <input type="text" name="item_name" id="item_name" placeholder="e.g. Industrial Bearing 6205">
                                                     </div>
+                                                    <small class="text-danger error_item_name"></small>
                                                 </div>
-
-
 
                                                 <div class="row">
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>Category</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-
-                                                                    </option>
-                                                                    <option value="technical_issue"> Issue
-                                                                    </option>
-                                                                    <option value="billing_issue"> Issue
-                                                                    </option>
-                                                                    <option value="account_issue">Account
-                                                                    </option>
-                                                                    <option value="course_issue"> Issue</option>
-                                                                    <option value="mentor_issue">Mentor
-                                                                    </option>
-                                                                    <option value="general_query">General
-                                                                    </option>
+                                                                <select name="category" id="category">
+                                                                    <option value="" selected disabled>Select Category</option>
+                                                                    <option value="Bearings">Bearings</option>
+                                                                    <option value="Lubricants">Lubricants</option>
+                                                                    <option value="Electrical">Electrical</option>
+                                                                    <option value="Hardware">Hardware</option>
+                                                                    <option value="Pipes">Pipes</option>
+                                                                    <option value="Others">Others</option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_category"></small>
                                                         </div>
                                                     </div>
 
@@ -439,72 +233,36 @@
                                                         <div class="input-group">
                                                             <label>Unit of Measurement</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                    </option>
-                                                                    <option value="technical_issue"> Issue
-                                                                    </option>
-                                                                    <option value="billing_issue"> Issue
-                                                                    </option>
-                                                                    <option value="account_issue">Account
-                                                                    </option>
-                                                                    <option value="course_issue">Course
-                                                                    </option>
-                                                                    <option value="mentor_issue">Mentor
-                                                                    </option>
-                                                                    <option value="general_query">General
-                                                                    </option>
+                                                                <select name="unit" id="unit">
+                                                                    <option value="" selected disabled>Select Unit</option>
+                                                                    <option value="Pcs">Pieces (Pcs)</option>
+                                                                    <option value="Box">Boxes</option>
+                                                                    <option value="Kg">Kilograms (Kg)</option>
+                                                                    <option value="Ltr">Liters (Ltr)</option>
+                                                                    <option value="Mtr">Meters (Mtr)</option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_unit"></small>
                                                         </div>
                                                     </div>
+
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>HSN Code</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                    </option>
-                                                                    <option value="technical_issue"> Issue
-                                                                    </option>
-                                                                    <option value="billing_issue"> Issue
-                                                                    </option>
-                                                                    <option value="account_issue">Account
-                                                                    </option>
-                                                                    <option value="course_issue">Course
-                                                                    </option>
-                                                                    <option value="mentor_issue">Mentor
-                                                                    </option>
-                                                                    <option value="general_query">General
-                                                                    </option>
-                                                                </select>
-                                                                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                                                <input type="text" name="hsn_code" id="hsn_code" placeholder="e.g. 8482">
                                                             </div>
+                                                            <small class="text-danger error_hsn_code"></small>
                                                         </div>
                                                     </div>
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>Brand</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-                                                                    </option>
-                                                                    <option value="technical_issue"> Issue
-                                                                    </option>
-                                                                    <option value="billing_issue"> Issue
-                                                                    </option>
-                                                                    <option value="account_issue">Account
-                                                                    </option>
-                                                                    <option value="course_issue">Course
-                                                                    </option>
-                                                                    <option value="mentor_issue">Mentor
-                                                                    </option>
-                                                                    <option value="general_query">General
-                                                                    </option>
-                                                                </select>
-                                                                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                                                <input type="text" name="brand" id="brand" placeholder="e.g. SKF">
                                                             </div>
+                                                            <small class="text-danger error_brand"></small>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -512,31 +270,17 @@
                                                 <div class="input-group">
                                                     <label>Country of Origin</label>
                                                     <div class="custom-select">
-                                                        <select name="issue_category">
-                                                            <option value="" selected="" disabled="">
-                                                                e.g. India
-                                                            </option>
-                                                            <option value="technical_issue"> Issue
-                                                            </option>
-                                                            <option value="billing_issue"> Issue
-                                                            </option>
-                                                            <option value="account_issue">Account
-                                                            </option>
-                                                            <option value="course_issue">Course
-                                                            </option>
-                                                            <option value="mentor_issue">Mentor
-                                                            </option>
-                                                            <option value="general_query">General
-                                                            </option>
-                                                        </select>
-                                                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                                        <input type="text" name="country_of_origin" id="country_of_origin" placeholder="e.g. India">
                                                     </div>
+                                                    <small class="text-danger error_country_of_origin"></small>
                                                 </div>
+
                                                 <div class="input-group">
                                                     <label>Item Description</label>
                                                     <div class="custom-select">
-                                                        <textarea name="" rows="6" id=""></textarea>
+                                                        <textarea name="description" id="description" rows="4" placeholder="Enter item description..."></textarea>
                                                     </div>
+                                                    <small class="text-danger error_description"></small>
                                                 </div>
 
 
@@ -544,25 +288,24 @@
                                                     <span> Stock Details </span>
                                                 </div>
 
-
-
                                                 <div class="row">
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>Opening Stock Quantity</label>
                                                             <div class="custom-select">
-                                                                <input type="text">
+                                                                <input type="number" name="quantity" id="quantity" value="0">
                                                             </div>
+                                                            <small class="text-danger error_quantity"></small>
                                                         </div>
-
                                                     </div>
 
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>Low Stock Threshold</label>
                                                             <div class="custom-select">
-                                                                <input type="text">
+                                                                <input type="number" name="threshold" id="threshold" value="10">
                                                             </div>
+                                                            <small class="text-danger error_threshold"></small>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -571,58 +314,50 @@
                                                     <span> Pricing </span>
                                                 </div>
 
-
                                                 <div class="row">
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
-                                                            <label>Purchase Price</label>
+                                                            <label>Purchase Price (₹)</label>
                                                             <div class="custom-select">
-                                                                <input type="text">
+                                                                <input type="number" step="0.01" name="purchase_price" id="purchase_price" placeholder="0.00">
                                                             </div>
+                                                            <small class="text-danger error_purchase_price"></small>
                                                         </div>
-
                                                     </div>
 
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
-                                                            <label>Selling Price</label>
+                                                            <label>Selling Price (₹)</label>
                                                             <div class="custom-select">
-                                                                <input type="text">
+                                                                <input type="number" step="0.01" name="selling_price" id="selling_price" placeholder="0.00">
                                                             </div>
+                                                            <small class="text-danger error_selling_price"></small>
                                                         </div>
                                                     </div>
+
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
                                                             <label>GST Rate</label>
                                                             <div class="custom-select">
-                                                                <select name="issue_category">
-                                                                    <option value="" selected="" disabled="">
-
-                                                                    </option>
-                                                                    <option value="technical_issue">Technical
-                                                                        Issue
-                                                                    </option>
-                                                                    <option value="billing_issue">Billing Issue
-                                                                    </option>
-                                                                    <option value="account_issue">Account Issue
-                                                                    </option>
-                                                                    <option value="course_issue">Course Issue
-                                                                    </option>
-                                                                    <option value="mentor_issue">Mentor Issue
-                                                                    </option>
-                                                                    <option value="general_query">General Query
-                                                                    </option>
+                                                                <select name="gst_rate" id="gst_rate">
+                                                                    <option value="" selected disabled>Select GST Rate</option>
+                                                                    <option value="0%">0%</option>
+                                                                    <option value="5%">5%</option>
+                                                                    <option value="12%">12%</option>
+                                                                    <option value="18%">18%</option>
+                                                                    <option value="28%">28%</option>
                                                                 </select>
                                                                 <i class="fa-solid fa-chevron-down arrow-icon"></i>
                                                             </div>
+                                                            <small class="text-danger error_gst_rate"></small>
                                                         </div>
                                                     </div>
 
                                                     <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                                                         <div class="input-group">
-                                                            <label>Profit Margin</label>
+                                                            <label>Profit Margin (%)</label>
                                                             <div class="custom-select">
-                                                                <input type="text">
+                                                                <input type="text" id="profit_margin_display" readonly placeholder="Calculated automatically" style="background-color: #f8fafc;">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -633,51 +368,70 @@
                                                     <span> Supplier Details </span>
                                                 </div>
 
-
                                                 <div class="input-group">
-                                                    <label>Select Existing Supplier</label>
+                                                    <label>Supplier Name</label>
                                                     <div class="custom-select">
-                                                        <select name="issue_category">
-                                                            <option value="" selected="" disabled="">
-                                                                e.g. India
-                                                            </option>
-                                                            <option value="technical_issue">Technical
-                                                                Issue
-                                                            </option>
-                                                            <option value="billing_issue">Billing Issue
-                                                            </option>
-                                                            <option value="account_issue">Account Issue
-                                                            </option>
-                                                            <option value="course_issue">Course Issue
-                                                            </option>
-                                                            <option value="mentor_issue">Mentor Issue
-                                                            </option>
-                                                            <option value="general_query">General Query
-                                                            </option>
-                                                        </select>
-                                                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                                                        <input type="text" name="supplier_name" id="supplier_name" placeholder="e.g. Rajesh Bearings Co.">
+                                                    </div>
+                                                    <small class="text-danger error_supplier_name"></small>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+                                                        <div class="input-group">
+                                                            <label>Supplier Phone</label>
+                                                            <div class="custom-select">
+                                                                <input type="text" name="supplier_phone" id="supplier_phone" placeholder="e.g. +91 98150 33241">
+                                                            </div>
+                                                            <small class="text-danger error_supplier_phone"></small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+                                                        <div class="input-group">
+                                                            <label>Supplier Email</label>
+                                                            <div class="custom-select">
+                                                                <input type="email" name="supplier_email" id="supplier_email" placeholder="e.g. rajesh@bearings.com">
+                                                            </div>
+                                                            <small class="text-danger error_supplier_email"></small>
+                                                        </div>
                                                     </div>
                                                 </div>
+
+                                                <div class="input-group">
+                                                    <label>Supplier Address</label>
+                                                    <div class="custom-select">
+                                                        <textarea name="supplier_address" id="supplier_address" rows="3" placeholder="Enter supplier address..."></textarea>
+                                                    </div>
+                                                    <small class="text-danger error_supplier_address"></small>
+                                                </div>
+
                                                 <div class="btn_containers_Cancel industries_ses">
-                                                    <button class="btn cancel-btn"
-                                                          onclick="closeCreateInvoiceModal()">Cancel</button>
-                                                    <button class="btn save-btn" onclick="openModal()">Save &
-                                                        Publish</button>
+                                                    <button type="button" class="btn cancel-btn" onclick="closeInventoryModal()">Cancel</button>
+                                                    <button type="submit" id="save_btn_text" class="btn save-btn">Save & Publish</button>
                                                 </div>
                                             </div>
-
-                                        </div>
+                                        </form>
                                     </div>
                                 </div>
+
+
+                                <!-- VIEW INVENTORY DETAILS MODAL -->
                                 <div id="viewModal" class="side-drawer">
                                     <div class="drawer-content content_boxess">
                                         <div class="overflow-hiddenderft">
                                             <div class="drawer-header industries industries_specesde">
                                                 <div>
-                                                    <h3>Industrial Bearing 6205</h3>
-                                                    <p>SKU-1001 · Bearings · In Stock</p>
+                                                    <h3 id="view_item_name">Item Name</h3>
+                                                    <p id="view_item_meta">SKU · Category · Status</p>
                                                 </div>
-                                                <button class="dropbtn">...</button>
+                                                <button class="close_button" onclick="closeViewModal()">
+                                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M1.4 14L0 12.6L5.6 7L0 1.4L1.4 0L7 5.6L12.6 0L14 1.4L8.4 7L14 12.6L12.6 14L7 8.4L1.4 14Z"
+                                                            fill="black" />
+                                                    </svg>
+                                                </button>
                                             </div>
                                             <div class="drawer-body industries_ses">
                                                 <div class="table_container_box active_tickets mb-4">
@@ -688,45 +442,33 @@
                                                                 <tr>
                                                                     <th>Field</th>
                                                                     <th>Details</th>
-
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="table-body">
+                                                            <tbody>
                                                                 <tr>
                                                                     <td>HSN Code</td>
-                                                                    <td>8482</td>
-
+                                                                    <td id="view_hsn_code">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Unit of Measurement</td>
-                                                                    <td>Pieces (Pcs)</td>
+                                                                    <td id="view_unit">-</td>
                                                                 </tr>
-
                                                                 <tr>
                                                                     <td>Item Description</td>
-                                                                    <td>Single row deep groove ball bearing —
-                                                                        <br>suitable for high speed and low noise<br>
-                                                                        applications in industrial machinery
-                                                                    </td>
+                                                                    <td id="view_description">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Brand</td>
-                                                                    <td>SKF</td>
+                                                                    <td id="view_brand">-</td>
                                                                 </tr>
-
                                                                 <tr>
                                                                     <td>Country of Origin</td>
-                                                                    <td>India</td>
+                                                                    <td id="view_country_of_origin">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Date Added</td>
-                                                                    <td>Date Added</td>
+                                                                    <td id="view_created_at">-</td>
                                                                 </tr>
-                                                                <tr>
-                                                                    <td>Status</td>
-                                                                    <td>✅ Active</td>
-                                                                </tr>
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -741,48 +483,23 @@
                                                                     <th>Details</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="table-body">
+                                                            <tbody>
                                                                 <tr>
-                                                                    <td>
-                                                                        Current Stock
-                                                                    </td>
-                                                                    <td>
-                                                                        420 Pcs
-                                                                    </td>
+                                                                    <td>Current Stock</td>
+                                                                    <td id="view_quantity">-</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td>
-                                                                        Low Stock Threshold
-                                                                    </td>
-                                                                    <td>
-                                                                        100 Pcs
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Reorder Quantity</td>
-                                                                    <td>500 Pcs</td>
+                                                                    <td>Low Stock Threshold</td>
+                                                                    <td id="view_threshold">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Stock Status</td>
-                                                                    <td>✅ In Stock</td>
+                                                                    <td id="view_status">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Last Restocked</td>
-                                                                    <td>28 Mar 2025</td>
+                                                                    <td id="view_last_restocked">-</td>
                                                                 </tr>
-                                                                <tr>
-                                                                    <td>Restock Quantity Last Time</td>
-                                                                    <td>300 Pcs</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Average Monthly Consumption</td>
-                                                                    <td>280 Pcs</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Estimated Stock Lasts Until</td>
-                                                                    <td>Approx. 24 Apr 2025</td>
-                                                                </tr>
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -797,43 +514,26 @@
                                                                     <th>Details</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="table-body">
+                                                            <tbody>
                                                                 <tr>
-                                                                    <td>
-                                                                        Purchase Price
-                                                                    </td>
-                                                                    <td>₹240 / Pcs</td>
+                                                                    <td>Purchase Price</td>
+                                                                    <td id="view_purchase_price">-</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td>
-                                                                        Selling Price
-                                                                    </td>
-                                                                    <td>₹310 / Pcs</td>
+                                                                    <td>Selling Price</td>
+                                                                    <td id="view_selling_price">-</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td>
-                                                                        Profit Margin
-                                                                    </td>
-                                                                    <td>29.2%</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>
-                                                                        Last Purchase Price
-                                                                    </td>
-                                                                    <td>₹240 — 28 Mar 2025</td>
+                                                                    <td>Profit Margin</td>
+                                                                    <td id="view_profit_margin">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>GST Rate</td>
-                                                                    <td>18%</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>HSN Code</td>
-                                                                    <td>8482</td>
+                                                                    <td id="view_gst_rate">-</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
                                                     </div>
-
                                                 </div>
                                                 <div class="table_container_box active_tickets mb-4">
                                                     <h2 class="table-title">Supplier Information</h2>
@@ -845,36 +545,22 @@
                                                                     <th>Details</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="table-body">
+                                                            <tbody>
                                                                 <tr>
                                                                     <td>Supplier Name</td>
-                                                                    <td>Rajesh Bearings Co.</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Contact Person</td>
-                                                                    <td>Rajesh Gupta</td>
+                                                                    <td id="view_supplier_name">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Phone</td>
-                                                                    <td>+91 98150 33241</td>
+                                                                    <td id="view_supplier_phone">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Email</td>
-                                                                    <td>rajesh@rajeshbearings.in</td>
+                                                                    <td id="view_supplier_email">-</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Address</td>
-                                                                    <td>Shop 22, Bearing Market, Ludhiana,<br> Punjab —
-                                                                        141008</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Lead Time</td>
-                                                                    <td>3 — 5 working days</td>
-                                                                </tr>
-
-                                                                <tr>
-                                                                    <td>Payment Terms</td>
-                                                                    <td>Net 15 Days</td>
+                                                                    <td id="view_supplier_address">-</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -889,6 +575,8 @@
 @endsection
 
 @push('scripts')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="{{ asset('asset/js/admin-common.js') }}"></script>
     <script src="{{ asset('asset/js/inventory-management.js') }}"></script>
 @endpush

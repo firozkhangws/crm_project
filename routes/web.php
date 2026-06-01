@@ -52,7 +52,12 @@ Route::prefix('super-admin')->middleware(['auth:admin', 'role:super_admin'])->gr
 
 Route::prefix('admin')->middleware(['auth:admin', 'role:admin'])->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('admin.dashboard');
+    
     Route::get('/employees', [EmployeeController::class, 'index'])->name('admin.employees');
+    Route::post('/employees/store', [EmployeeController::class, 'store'])->name('employees.store');
+    Route::get('/employees/edit/{id}', [EmployeeController::class, 'edit'])->name('employees.edit');
+    Route::post('/employees/update/{id}', [EmployeeController::class, 'update'])->name('employees.update');
+    Route::delete('/employees/delete/{id}', [EmployeeController::class, 'destroy'])->name('employees.delete');
     
     Route::get('/all-clients', [AllClientsController::class, 'index'])->name('admin.all_clients');
     Route::post('/clients-store', [AllClientsController::class, 'store'])->name('clients.store');
@@ -68,8 +73,20 @@ Route::prefix('admin')->middleware(['auth:admin', 'role:admin'])->group(function
 
     Route::get('/sales-reports', [SalesReportsController::class, 'index'])->name('admin.sales_reports');
     Route::get('/invoices-billing', [InvoicesBillingController::class, 'index'])->name('admin.invoices_billing');
+    Route::post('invoices-store',[InvoicesBillingController::class, 'store'])->name('invoice.store');
+    Route::post('/invoice/update/{invoice}', [InvoicesBillingController::class, 'update'])->name('invoice.update');
+    Route::delete('/invoice/delete/{invoice}', [InvoicesBillingController::class, 'destroy']);
+    
     Route::get('/tally-reports', [TallyReportsController::class, 'index'])->name('admin.tally_reports');
     Route::get('/biometric-gps', [BiometricGpsController::class, 'index'])->name('admin.biometric_gps');
+
     Route::get('/inventory-management', [InventoryManagementController::class, 'index'])->name('admin.inventory_management');
+    Route::post('/inventory/store', [InventoryManagementController::class, 'store'])->name('inventory.store');
+    Route::get('/inventory/edit/{id}', [InventoryManagementController::class, 'edit'])->name('inventory.edit');
+    Route::post('/inventory/update/{id}', [InventoryManagementController::class, 'update'])->name('inventory.update');
+    Route::delete('/inventory/delete/{id}', [InventoryManagementController::class, 'destroy'])->name('inventory.delete');
+
     Route::get('/whatsapp-settings', [WhatsappSettingsController::class, 'index'])->name('admin.whatsapp_settings');
+    Route::post('/whatsapp-template-store', [WhatsappSettingsController::class, 'storeTemplate'])->name('whatsapp.template.store');
+    Route::post('/whatsapp-trigger-store', [WhatsappSettingsController::class, 'storeTrigger'])->name('whatsapp.trigger.store');
 });
